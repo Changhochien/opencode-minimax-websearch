@@ -1,0 +1,22 @@
+{
+  "name": "opencode-minimax-websearch",
+  "version": "0.1.0",
+  "description": "OpenCode plugin: web_search and image_understanding backed by MiniMax Token Plan API.",
+  "type": "module",
+  "main": "plugins/minimax.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "minimax",
+    "web-search",
+    "image-understanding"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@opencode-ai/plugin": "^1.0.0",
+    "typescript": "^5.6.0"
+  }
+}
