@@ -50,15 +50,21 @@ interface SearchResponse {
   related_searches?: RelatedSearch[]
 }
 
-export const MinimaxSearch: Plugin = async () => {
+export const MinimaxSearch: Plugin = async ({ client }) => {
   const cfg = loadConfig()
   const apiKey = cfg.apiKey ?? process.env.MINIMAX_API_KEY
   const host = cfg.host ?? process.env.MINIMAX_HOST ?? "https://api.minimax.io"
 
   if (!apiKey) {
-    throw new Error(
-      "opencode-minimax-websearch: apiKey missing. Set minimax.apiKey in opencode.json or MINIMAX_API_KEY env var.",
-    )
+    await client.app.log({
+      body: {
+        service: "opencode-minimax-websearch",
+        level: "warn",
+        message:
+          "minimax.apiKey not found in opencode.json(c) and MINIMAX_API_KEY env var unset. " +
+          "web_search will fail until configured.",
+      },
+    })
   }
 
   const post = <T>(pathname: string, body: unknown): Promise<T> =>
@@ -108,6 +114,7 @@ export const MinimaxSearch: Plugin = async () => {
             .describe("Append related-search suggestions to the result"),
         },
         async execute({ query, related }) {
+          if (!apiKey) throw new Error("minimax.apiKey not configured (see plugin load warning)")
           const data = await post<SearchResponse>("/v1/coding_plan/search", { q: query })
           const items = data.organic ?? []
           const lines = items.map(
