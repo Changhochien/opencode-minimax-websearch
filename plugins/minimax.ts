@@ -43,11 +43,6 @@ interface SearchResponse {
   related_searches?: RelatedSearch[]
 }
 
-interface VlmResponse {
-  base_resp?: { status_code?: number; status_msg?: string }
-  content?: string
-}
-
 export const MinimaxSearch: Plugin = async () => {
   const cfg = loadConfig()
   const apiKey = cfg.apiKey ?? process.env.MINIMAX_API_KEY
@@ -116,40 +111,6 @@ export const MinimaxSearch: Plugin = async () => {
             if (rel) lines.push(`Related: ${rel}`)
           }
           return lines.length ? lines.join("\n\n") : "No results."
-        },
-      }),
-
-      image_understanding: tool({
-        description:
-          "Describe or analyze an image. Accepts a URL, local file path, or @prefixed path.",
-        args: {
-          image: tool.schema.string().describe("URL, local file path, or @path"),
-          prompt: tool.schema.string().describe("Question or instruction about the image"),
-        },
-        async execute({ image, prompt }) {
-          let url = image.startsWith("@") ? image.slice(1) : image
-          if (!/^(https?:|data:)/i.test(url)) {
-            const p = path.isAbsolute(url) ? url : path.join(process.cwd(), url)
-            const buf = fs.readFileSync(p)
-            const ext = path.extname(p).toLowerCase()
-            const mime =
-              ext === ".png"
-                ? "image/png"
-                : ext === ".webp"
-                  ? "image/webp"
-                  : ext === ".gif"
-                    ? "image/gif"
-                    : "image/jpeg"
-            url = `data:${mime};base64,${buf.toString("base64")}`
-          }
-          const r = await post<VlmResponse>("/v1/coding_plan/vlm", {
-            prompt,
-            image_url: url,
-          })
-          if (r.base_resp?.status_code !== 0) {
-            throw new Error(`minimax vlm: ${r.base_resp?.status_msg ?? "unknown error"}`)
-          }
-          return r.content ?? ""
         },
       }),
     },

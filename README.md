@@ -1,9 +1,8 @@
 # opencode-minimax-websearch
 
-OpenCode plugin that adds two tools backed by the MiniMax Token Plan API:
+OpenCode plugin that adds one tool backed by the MiniMax Token Plan API:
 
 - `web_search` — search the web for up-to-date information
-- `image_understanding` — describe or analyze an image (URL, local file, or `@path`)
 
 Zero npm runtime dependencies. Pure Node built-ins.
 
@@ -57,17 +56,6 @@ web_search({
 ```
 
 Returns a numbered list of `{title, url, snippet}`. With `related: true`, appends a `Related: …` line of suggested follow-up queries.
-
-### `image_understanding`
-
-```
-image_understanding({
-  image: "./screenshot.png",   // URL, local path, or @path
-  prompt: "What does this image show?"
-})
-```
-
-Local files are read, base64-encoded, and sent as `data:` URLs. Supported MIME types: JPEG, PNG, WebP, GIF.
 
 ## Why a plugin instead of MCP?
 
