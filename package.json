@@ -1,6 +1,6 @@
 {
   "name": "opencode-minimax-websearch",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "OpenCode plugin: web_search backed by the MiniMax Token Plan API.",
   "type": "module",
   "main": "plugins/minimax.ts",

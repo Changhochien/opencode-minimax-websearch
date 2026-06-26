@@ -50,19 +50,21 @@ interface SearchResponse {
   related_searches?: RelatedSearch[]
 }
 
-export const MinimaxSearch: Plugin = async ({ client }) => {
+export const MinimaxSearch: Plugin = async (input, options) => {
+  const o = (options ?? {}) as MinimaxConfig
   const cfg = loadConfig()
-  const apiKey = cfg.apiKey ?? process.env.MINIMAX_API_KEY
-  const host = cfg.host ?? process.env.MINIMAX_HOST ?? "https://api.minimax.io"
+  const apiKey = o.apiKey ?? cfg.apiKey ?? process.env.MINIMAX_API_KEY
+  const host = o.host ?? cfg.host ?? process.env.MINIMAX_HOST ?? "https://api.minimax.io"
 
   if (!apiKey) {
-    await client.app.log({
+    await input.client.app.log({
       body: {
         service: "opencode-minimax-websearch",
         level: "warn",
         message:
-          "minimax.apiKey not found in opencode.json(c) and MINIMAX_API_KEY env var unset. " +
-          "web_search will fail until configured.",
+          "minimax.apiKey not configured. Set it in the Plugins panel Options, " +
+          "minimax.apiKey in opencode.json(c), or MINIMAX_API_KEY env var. " +
+          "web_search will fail until then.",
       },
     })
   }
