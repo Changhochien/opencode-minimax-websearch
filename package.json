@@ -1,9 +1,14 @@
 {
   "name": "opencode-minimax-websearch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenCode plugin: web_search backed by the MiniMax Token Plan API.",
   "type": "module",
   "main": "plugins/minimax.ts",
+  "files": [
+    "plugins",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
@@ -14,6 +19,9 @@
     "web-search"
   ],
   "license": "MIT",
+  "peerDependencies": {
+    "@opencode-ai/plugin": "^1.0.0"
+  },
   "devDependencies": {
     "@opencode-ai/plugin": "^1.0.0",
     "typescript": "^5.6.0"
