@@ -14,11 +14,18 @@ interface MinimaxConfig {
 function loadConfig(): MinimaxConfig {
   const candidates = [
     path.join(process.cwd(), "opencode.json"),
+    path.join(process.cwd(), "opencode.jsonc"),
     path.join(os.homedir(), ".config", "opencode", "opencode.json"),
+    path.join(os.homedir(), ".config", "opencode", "opencode.jsonc"),
   ]
   for (const p of candidates) {
     try {
-      const raw = JSON.parse(fs.readFileSync(p, "utf-8"))
+      const text = fs.readFileSync(p, "utf-8")
+      const stripped = text
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/^\s*\/\/.*$/gm, "")
+        .replace(/,\s*([}\]])/g, "$1")
+      const raw = JSON.parse(stripped)
       if (raw && typeof raw === "object" && raw.minimax) {
         return raw.minimax as MinimaxConfig
       }
