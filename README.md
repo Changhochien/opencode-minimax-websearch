@@ -44,6 +44,19 @@ export MINIMAX_API_KEY=sk-xxxxxxxxxxxx
 export MINIMAX_HOST=https://api.minimax.io
 ```
 
+### OpenChamber
+
+When the plugin is installed as an npm entry in OpenChamber, its settings page currently exposes plugin options through the **Options (JSON)** editor. Enter:
+
+```json
+{
+  "apiKey": "sk-xxxxxxxxxxxx",
+  "host": "https://api.minimax.io"
+}
+```
+
+Schema-driven fields, including a masked API key input, require support in OpenChamber. Track the proposed package schema contract in [openchamber/openchamber#2288](https://github.com/openchamber/openchamber/issues/2288).
+
 ## Tools
 
 ### `web_search`
